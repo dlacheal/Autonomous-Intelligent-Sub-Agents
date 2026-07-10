@@ -1,0 +1,41 @@
+<div class="terminal-container">
+  <div class="terminal-header">
+    <div class="terminal-title">
+      <span class="pulse-indicator"></span>
+      <span>AISA System Terminal Console</span>
+    </div>
+    <button class="clear-btn" (click)="clearLogs()" title="Limpiar Consola">
+      <span class="material-symbols-outlined">delete_sweep</span>
+    </button>
+  </div>
+  
+  <div class="terminal-body" #consoleBody>
+    @if (state.logs().length === 0) {
+      <div class="log-line system">> Console cleared. Awaiting events...</div>
+    } @else {
+      @for (log of state.logs(); track log.id) {
+        @if (log.pregunta) {
+          <!-- Full Exchange Log -->
+          <div class="log-block">
+            <div class="log-line question">
+              <span class="prompt">User:</span> [EN] {{ log.pregunta }}
+            </div>
+            @if (log.traduccion) {
+              <div class="log-line translation">
+                <span class="prompt">AISA:</span> [ES] {{ log.traduccion }}
+              </div>
+            }
+            @if (log.respuestaSugerida) {
+              <div class="log-line answer">
+                <span class="prompt">AISA:</span> [EN-SUGGESTION] {{ log.respuestaSugerida }}
+              </div>
+            }
+          </div>
+        } @else {
+          <!-- System Log -->
+          <div class="log-line system">{{ log.respuestaSugerida }}</div>
+        }
+      }
+    }
+  </div>
+</div>

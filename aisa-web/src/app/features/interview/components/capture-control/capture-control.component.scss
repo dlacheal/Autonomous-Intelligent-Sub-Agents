@@ -1,0 +1,242 @@
+.capture-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+  background: rgba(15, 23, 42, 0.4);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  border-radius: 16px;
+  padding: 24px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+  margin-bottom: 20px;
+}
+
+.mic-section {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+
+.mic-btn {
+  position: relative;
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  border: none;
+  background: linear-gradient(135deg, #4f46e5, #6366f1);
+  color: #ffffff;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 20px rgba(99, 102, 241, 0.4);
+  transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  z-index: 2;
+
+  .mic-icon {
+    font-size: 32px;
+    transition: transform 0.2s ease;
+  }
+
+  &:hover {
+    transform: scale(1.05);
+    background: linear-gradient(135deg, #6366f1, #818cf8);
+    box-shadow: 0 4px 25px rgba(99, 102, 241, 0.6);
+  }
+
+  &.recording {
+    background: linear-gradient(135deg, #ef4444, #f87171);
+    box-shadow: 0 4px 25px rgba(239, 68, 68, 0.5);
+
+    &:hover {
+      background: linear-gradient(135deg, #f87171, #fca5a5);
+      box-shadow: 0 4px 30px rgba(239, 68, 68, 0.7);
+    }
+
+    .mic-icon {
+      transform: scale(1.1);
+    }
+  }
+}
+
+.pulse-ring {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  background: rgba(99, 102, 241, 0.4);
+  z-index: 1;
+  pointer-events: none;
+  opacity: 0;
+  transform: scale(1);
+  transition: all 0.3s ease;
+
+  .recording & {
+    background: rgba(239, 68, 68, 0.4);
+  }
+}
+
+.ring-1 {
+  .recording & {
+    animation: wave-pulse 2s infinite linear;
+  }
+}
+
+.ring-2 {
+  .recording & {
+    animation: wave-pulse 2s infinite linear 1s;
+  }
+}
+
+.capture-status {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+
+  .status-badge {
+    font-size: 12px;
+    font-weight: 600;
+    color: #94a3b8;
+    background: rgba(255, 255, 255, 0.05);
+    padding: 4px 10px;
+    border-radius: 20px;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+
+    &.capturing {
+      color: #fca5a5;
+      background: rgba(239, 68, 68, 0.15);
+      animation: heartbeat 1.5s infinite ease-in-out;
+    }
+  }
+
+  .fallback-badge {
+    font-size: 10px;
+    color: #fbbf24;
+    background: rgba(251, 191, 36, 0.1);
+    padding: 2px 6px;
+    border-radius: 4px;
+    border: 1px solid rgba(251, 191, 36, 0.2);
+  }
+}
+
+.transcript-preview {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: rgba(0, 0, 0, 0.2);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  border-radius: 12px;
+  padding: 14px 20px;
+  width: 100%;
+  max-width: 600px;
+
+  .pulse-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background-color: #ef4444;
+    box-shadow: 0 0 8px #ef4444;
+    animation: pulse-blink 1s infinite alternate;
+    flex-shrink: 0;
+  }
+
+  .transcript-text {
+    margin: 0;
+    font-size: 14px;
+    color: #cbd5e1;
+    font-style: italic;
+    line-height: 1.5;
+  }
+}
+
+.manual-input-box {
+  display: flex;
+  width: 100%;
+  max-width: 600px;
+  background: rgba(0, 0, 0, 0.3);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 12px;
+  overflow: hidden;
+  transition: all 0.3s ease;
+
+  &:focus-within {
+    border-color: rgba(99, 102, 241, 0.5);
+    box-shadow: 0 0 10px rgba(99, 102, 241, 0.15);
+  }
+
+  .manual-input {
+    flex-grow: 1;
+    background: none;
+    border: none;
+    padding: 14px 20px;
+    color: #f8fafc;
+    font-size: 14px;
+    font-family: inherit;
+
+    &:focus {
+      outline: none;
+    }
+
+    &::placeholder {
+      color: #64748b;
+    }
+  }
+
+  .send-btn {
+    background: none;
+    border: none;
+    color: #6366f1;
+    cursor: pointer;
+    padding: 0 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s ease;
+
+    &:hover:not(:disabled) {
+      color: #818cf8;
+      background: rgba(255, 255, 255, 0.05);
+    }
+
+    &:disabled {
+      color: #475569;
+      cursor: not-allowed;
+    }
+  }
+}
+
+@keyframes wave-pulse {
+  0% {
+    transform: scale(1);
+    opacity: 0.8;
+  }
+  100% {
+    transform: scale(1.6);
+    opacity: 0;
+  }
+}
+
+@keyframes heartbeat {
+  0%, 100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.03);
+  }
+}
+
+@keyframes pulse-blink {
+  from {
+    opacity: 0.3;
+  }
+  to {
+    opacity: 1;
+  }
+}

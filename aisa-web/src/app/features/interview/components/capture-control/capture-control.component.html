@@ -1,0 +1,43 @@
+<div class="capture-container">
+  <div class="mic-section">
+    <button class="mic-btn" [class.recording]="state.isCapturing()" (click)="onMicClick()">
+      <span class="material-symbols-outlined mic-icon">
+        {{ state.isCapturing() ? 'mic' : 'mic_off' }}
+      </span>
+      <div class="pulse-ring ring-1"></div>
+      <div class="pulse-ring ring-2"></div>
+    </button>
+    
+    <div class="capture-status">
+      <span class="status-badge" [class.capturing]="state.isCapturing()">
+        {{ state.isCapturing() ? 'Capturando' : 'Micrófono Inactivo' }}
+      </span>
+      @if (audio.isFallbackEnabled()) {
+        <span class="fallback-badge">Modo Grabación local</span>
+      }
+    </div>
+  </div>
+
+  @if (state.isCapturing() || state.liveTranscript()) {
+    <div class="transcript-preview">
+      <span class="pulse-dot"></span>
+      <p class="transcript-text">
+        {{ state.liveTranscript() || 'Escuchando voz (habla en inglés)...' }}
+      </p>
+    </div>
+  }
+
+  <div class="manual-input-box">
+    <input 
+      type="text" 
+      class="manual-input" 
+      placeholder="O escribe la pregunta manualmente en inglés..." 
+      [(ngModel)]="manualQuestionText"
+      (keyup.enter)="onSendManual()"
+      [disabled]="state.isProcessing()"
+    />
+    <button class="send-btn" (click)="onSendManual()" [disabled]="!manualQuestionText.trim() || state.isProcessing()">
+      <span class="material-symbols-outlined">send</span>
+    </button>
+  </div>
+</div>

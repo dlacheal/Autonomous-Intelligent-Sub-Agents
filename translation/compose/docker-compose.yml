@@ -1,0 +1,16 @@
+version: '3.8'
+
+services:
+  aisa-translation-agent:
+    build:
+      context: ..
+      dockerfile: Dockerfile
+    container_name: aisa-translation-agent
+    network_mode: host
+    environment:
+      - SPRING_KAFKA_BOOTSTRAP_SERVERS=127.0.0.1:9092
+      - SPRING_AI_OLLAMA_BASE_URL=http://127.0.0.1:11434
+      - SPRING_DATA_REDIS_HOST=127.0.0.1
+      - SPRING_DATA_REDIS_PORT=6379
+      - SERVER_PORT=8084
+    restart: always

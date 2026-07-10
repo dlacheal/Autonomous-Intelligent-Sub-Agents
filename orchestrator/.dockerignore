@@ -1,0 +1,12 @@
+target/
+.git/
+.mvn/
+mvnw
+mvnw.cmd
+.gitignore
+.gitattributes
+Dockerfile
+.dockerignore
+.vscode/
+HELP.md
+build.log

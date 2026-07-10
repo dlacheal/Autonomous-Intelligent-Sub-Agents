@@ -1,0 +1,5 @@
+Domain: Banking and Financial Technology (Fintech)
+Guidelines:
+1. Ensure financial terminology is translated correctly (e.g., "ledger" -> "libro contable / mayor", "clearing" -> "compensación", "compliance" -> "cumplimiento normativo", "high availability" -> "alta disponibilidad").
+2. Focus on safety, auditability, transaction integrity, and security policies (e.g., OWASP, PCI-DSS).
+3. The tone must be highly formal and precise.

@@ -1,0 +1,37 @@
+quarkus:
+  devservices:
+    enabled: false
+  kafka:
+    devservices:
+      enabled: false
+  redis:
+    devservices:
+      enabled: false
+    hosts: ${SPRING_DATA_REDIS_HOSTS:redis://127.0.0.1:6379}
+  langchain4j:
+    devservices:
+      enabled: false
+    ollama:
+      devservices:
+        enabled: false
+
+mp:
+  messaging:
+    outgoing:
+      "aisa-agent-heartbeat":
+        connector: smallrye-kafka
+        topic: aisa.agent.heartbeat
+        value:
+          serializer: io.quarkus.kafka.client.serialization.ObjectMapperSerializer
+
+aisa:
+  agent:
+    name: translation-agent
+    version: 2.0.0
+
+kafka:
+  bootstrap:
+    servers: ${SPRING_KAFKA_BOOTSTRAP_SERVERS:127.0.0.1:9092}
+
+redis:
+  hosts: ${SPRING_DATA_REDIS_HOSTS:redis://127.0.0.1:6379}

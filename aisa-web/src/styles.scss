@@ -1,0 +1,28 @@
+@use '@angular/material' as mat;
+
+@include mat.core();
+
+// Define a sleek custom dark theme (premium feel)
+$dark-theme: mat.define-theme((
+  color: (
+    theme-type: dark,
+    primary: mat.$violet-palette,
+    tertiary: mat.$cyan-palette
+  )
+));
+
+html {
+  @include mat.all-component-themes($dark-theme);
+  
+  // Global page styling
+  background-color: #0f172a; // Slate 900
+  color: #f1f5f9; // Slate 100
+  font-family: 'Outfit', 'Inter', sans-serif;
+  margin: 0;
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  height: 100%;
+}

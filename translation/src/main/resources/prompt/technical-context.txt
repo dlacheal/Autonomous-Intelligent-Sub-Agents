@@ -1,0 +1,5 @@
+Domain: Systems Engineering, Software Architecture, and Distributed Systems
+Guidelines:
+1. Preserve technical nouns and patterns (e.g., "virtual threads" -> "hilos virtuales / virtual threads", "rate limiting" -> "límite de tasa / rate limiting", "backpressure" -> "contrapresión / backpressure").
+2. Ensure terms for event-driven systems (e.g., "publisher", "consumer", "topic", "broker", "partition") are aligned with standard developer terminology.
+3. The tone should be technical, professional, and clear.

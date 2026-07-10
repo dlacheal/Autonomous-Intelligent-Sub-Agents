@@ -1,0 +1,68 @@
+server:
+  port: 8082
+
+spring:
+  application:
+    name: aisa-orchestrator
+
+  # ── Kafka ──────────────────────────────────────────────
+  kafka:
+    bootstrap-servers: ${SPRING_KAFKA_BOOTSTRAP_SERVERS:127.0.0.1:9092}
+    consumer:
+      group-id: aisa-orchestrator-group
+      auto-offset-reset: earliest
+      key-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+      value-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+    producer:
+      key-serializer: org.apache.kafka.common.serialization.StringSerializer
+      value-serializer: org.apache.kafka.common.serialization.StringSerializer
+
+  # Habilitar virtual threads Java 21 para paralelismo sin bloqueo
+  threads:
+    virtual:
+      enabled: true
+
+  # ── Redis Cache ────────────────────────────────────────
+  data:
+    redis:
+      host: ${SPRING_DATA_REDIS_HOST:127.0.0.1}
+      port: ${SPRING_DATA_REDIS_PORT:6379}
+      timeout: 500ms
+      connect-timeout: 500ms
+
+  # ── Spring AI ──────────────────────────────────────────
+  ai:
+    ollama:
+      base-url: ${SPRING_AI_OLLAMA_BASE_URL:http://127.0.0.1:11434}
+      chat:
+        model: qwen2.5:7b
+        options:
+          temperature: 0.7
+          num-ctx: 4096
+
+# ── Topics AISA ────────────────────────────────────────
+aisa:
+  kafka:
+    topics:
+      consulta: aisa.consulta
+      memoria: aisa.memoria
+      respuesta: aisa.respuesta
+      deadletter: aisa.deadletter
+
+  # ── Security ───────────────────────────────────────────
+  security:
+    jwt:
+      # Mínimo 32 caracteres para HMAC-SHA256
+      secret: ${AISA_JWT_SECRET:aisa2026-secret-key-super-secure-32chars!}
+      expiration-ms: 3600000  # 1 hora
+
+    api-keys:
+      aiva: ${AIVA_API_KEY:aiva-secret-api-key-2026}
+      service: ${SERVICE_API_KEY:service-secret-api-key-2026}
+
+    audit:
+      topic: aisa.audit
+
+  # RAG-CV base URL
+  rag:
+    base-url: ${AISA_RAG_BASE_URL:http://127.0.0.1:8083}

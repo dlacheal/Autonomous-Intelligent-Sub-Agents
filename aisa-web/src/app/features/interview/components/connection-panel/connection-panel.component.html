@@ -1,0 +1,37 @@
+<div class="panel-container" [class.unhealthy]="!state.isServiceHealthy()">
+  <div class="panel-section logo-section">
+    <span class="logo-icon">bolt</span>
+    <span class="logo-text">AISA Consola</span>
+  </div>
+  
+  <div class="panel-section session-section">
+    <span class="label">Session ID:</span>
+    <input type="text"
+           class="session-id-input"
+           #sessionInput
+           [value]="session.getSessionId()"
+           (change)="updateSessionId(sessionInput.value)"
+           (keyup.enter)="updateSessionId(sessionInput.value)"
+           placeholder="ID de Sesión..." />
+    <button class="icon-btn" (click)="copySessionId()" title="Copiar ID">
+      <span class="material-symbols-outlined">content_copy</span>
+    </button>
+    <button class="icon-btn" (click)="regenerateSession()" title="Regenerar Sesión">
+      <span class="material-symbols-outlined">refresh</span>
+    </button>
+  </div>
+
+  <div class="panel-section badges-section">
+    <!-- Orchestrator Connection Status Badge -->
+    <div class="status-badge" [class.connected]="state.isServiceHealthy()" [class.error]="!state.isServiceHealthy()">
+      <span class="badge-dot"></span>
+      <span class="badge-text">{{ state.isServiceHealthy() ? 'CONNECTED' : 'ERROR' }}</span>
+    </div>
+
+    <!-- Speech Capture Status Badge -->
+    <div class="status-badge" [class.capturing]="state.isCapturing()" [class.idle]="!state.isCapturing()">
+      <span class="badge-dot"></span>
+      <span class="badge-text">{{ state.isCapturing() ? 'CAPTURING' : 'IDLE' }}</span>
+    </div>
+  </div>
+</div>

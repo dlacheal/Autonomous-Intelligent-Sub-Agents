@@ -1,0 +1,36 @@
+<div class="bilingual-container">
+  <!-- Left Side: English Question -->
+  <div class="panel-box english-box">
+    <div class="box-header">
+      <span class="material-symbols-outlined header-icon">language</span>
+      <span class="header-title">Interviewer Question (EN)</span>
+    </div>
+    <div class="box-content">
+      @if (state.currentQuestion()) {
+        <p class="text-display">{{ state.currentQuestion() }}</p>
+      } @else {
+        <p class="placeholder-text">Waiting for interviewer audio in English...</p>
+      }
+    </div>
+  </div>
+
+  <!-- Right Side: Spanish Translation -->
+  <div class="panel-box spanish-box">
+    <div class="box-header">
+      <span class="material-symbols-outlined header-icon">translate</span>
+      <span class="header-title">Traducción Simultánea (ES)</span>
+    </div>
+    <div class="box-content">
+      @if (state.currentTranslation()) {
+        <p class="text-display">{{ state.currentTranslation() }}</p>
+      } @else if (state.isProcessing() && !state.currentTranslation()) {
+        <div class="loading-spinner-box">
+          <div class="mini-spinner"></div>
+          <span class="loading-text">Traduciendo en tiempo real...</span>
+        </div>
+      } @else {
+        <p class="placeholder-text">La traducción aparecerá aquí...</p>
+      }
+    </div>
+  </div>
+</div>

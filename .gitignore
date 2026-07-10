@@ -1,0 +1,44 @@
+# === Java & Maven ===
+**/target/
+**/build/
+.mvn/wrapper/maven-wrapper.jar
+**/*.class
+**/*.jar
+**/*.war
+**/*.ear
+
+# === Gradle ===
+.gradle/
+**/build/
+/build/
+
+# === Logs & Databases ===
+*.log
+**/app.log
+**/build_log*.txt
+**/aisa_kafka_data/
+**/aisa_pgvector_data/
+**/aisa_ollama_models/
+**/aisa_config/
+
+# === IDEs & Editors ===
+.idea/
+.vscode/
+*.iml
+*.iws
+*.ipr
+.classpath
+.project
+.settings/
+.DS_Store
+Thumbs.db
+
+# === Android Specific ===
+**/local.properties
+.navigation/
+captures/
+**/image_apk.png
+
+# === Environment & Secrets ===
+.env
+.env.local

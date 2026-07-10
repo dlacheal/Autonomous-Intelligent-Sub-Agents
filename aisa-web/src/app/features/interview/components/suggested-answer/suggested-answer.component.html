@@ -1,0 +1,35 @@
+<div class="answer-card" [class.streaming]="state.isProcessing() && state.currentSuggestedAnswer()">
+  <div class="card-header">
+    <div class="header-left">
+      <span class="material-symbols-outlined header-icon">psychology</span>
+      <span class="header-title">Suggested Answer (EN)</span>
+    </div>
+    @if (state.currentSuggestedAnswer()) {
+      <button class="copy-btn" (click)="copyAnswer()" title="Copiar Respuesta">
+        <span class="material-symbols-outlined">content_copy</span>
+        <span>Copiar</span>
+      </button>
+    }
+  </div>
+
+  <div class="card-content">
+    @if (state.currentSuggestedAnswer()) {
+      <p class="answer-text">
+        {{ state.currentSuggestedAnswer() }}<span class="cursor" [class.visible]="state.isProcessing()">|</span>
+      </p>
+    } @else if (state.isProcessing() && !state.currentSuggestedAnswer()) {
+      <div class="loading-state">
+        <div class="typing-indicator">
+          <span></span>
+          <span></span>
+          <span></span>
+        </div>
+        <span class="loading-label">Generando respuesta sugerida basada en tu CV...</span>
+      </div>
+    } @else {
+      <p class="placeholder-text">
+        Una respuesta sugerida en inglés se formulará automáticamente aquí basándose en la pregunta del entrevistador y tu perfil.
+      </p>
+    }
+  </div>
+</div>
